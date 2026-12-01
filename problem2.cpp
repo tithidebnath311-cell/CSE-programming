@@ -1,36 +1,31 @@
-#include<iostream>
+#include <iostream>
+#include <string>
 using namespace std;
 
-class Shape {
-protected:
-    double dimension;
+class LandVehicle { 
 public:
-    virtual double calculateArea() = 0; // pure virtual
+    void landInfo() {
+        cout << "This vehicle can travel on Land." << endl;
+    }
 };
 
-class Square : public Shape {
+class WaterVehicle { 
 public:
-    Square(double side) { dimension = side; }
-    double calculateArea() { return dimension * dimension; }
+    void waterInfo() {
+        cout << "This vehicle can travel on Water." << endl;
+    }
 };
 
-class Circle : public Shape {
+class AmphibiousVehicle : public LandVehicle, public WaterVehicle { 
 public:
-    Circle(double radius) { dimension = radius; }
-    double calculateArea() { return 3.1416 * dimension * dimension; }
+    void displayVehicleType() {
+        cout << "Vehicle Type: Amphibious Vehicle" << endl;
+    }
 };
 
 int main() {
-    double side, radius;
-    cout << "Enter side of square: ";
-    cin >> side;
-    cout << "Enter radius of circle: ";
-    cin >> radius;
-    
-    Square s(side);
-    Circle c(radius);
-    
-    cout << "Area of Square: " << s.calculateArea() << endl;
-    cout << "Area of Circle: " << c.calculateArea() << endl;
-    return 0;
+    AmphibiousVehicle av;
+    av.displayVehicleType();
+    av.landInfo(); 
+    av.waterInfo(); 
 }
