@@ -1,31 +1,55 @@
-#include<iostream>
-#include<string>
+#include <iostream>
+#include <stdexcept>
+#include<bits/stdc++.h>
 using namespace std;
+class bankaccount
+{
+    private:
+       double balance;
+    public:
+         bankaccount(double initialbalance)
+         {
+             balance = initialbalance;
+         }
+         void withdraw(double amount)
+         {
+            if(amount<=0)
+            {
+                throw invalid_argument("Invalidamount");
+            }
+            if(amount>balance)
+            {
+                throw runtime_error("insufficientbalance");
+            }
+            balance=balance-amount;
+            cout<<"Remaining balance: "<<balance<<endl;
+         }
 
-class student {
-private:
-    int studentID;
-    string studentName;
-    double cgpa;
-public:
-    void setStudentID(int studentID) { this->studentID = studentID; }
-    void setStudentName(string studentName) { this->studentName = studentName; }
-    void setcgpa(double cgpa) { this->cgpa = cgpa; }
 
-    int getStudentID() { return studentID; }
-    string getStudentName() { return studentName; }
-    double getcgpa() { return cgpa; }
 };
+int main()
+{
+    bankaccount account(5000);
+    double amount;
+    cout<<"enter the withdrawal amount:";
+    cin>>amount;
+    try
+    {
+        account.withdraw(amount);
+    }
+    catch(invalid_argument& e)
+    {
+        cout<<"invalid_argument:"<<e.what()<<endl;
+    }
+    catch(runtime_error& e)
+    {
+        cout<<"runtime_error:"<<e.what()<<endl;
+    }
+    catch(...)
+    {
+        cout<<"unknown exception!"<<endl;
+    }
+    return 0;
 
-int main() {
-    student s1;
-    s1.setStudentID(101);           
-    s1.setStudentName("rahim");    
-    s1.setcgpa(3.75);
-
-    cout << "Student ID: " << s1.getStudentID() << endl;
-    cout << "Student Name: " << s1.getStudentName() << endl;
-    cout << "CGPA: " << s1.getcgpa() << endl;
-
-    return 0; 
 }
+
